@@ -94,9 +94,9 @@ th{position:sticky;top:0;background:var(--head);color:var(--ink);z-index:1}
 .cloze-sentence .blank{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px}
 @media(max-width:700px){.options{grid-template-columns:1fr}.question{font-size:3.8em}.opt{font-size:1.4em;padding:16px 18px}}
 </style>
+<link rel="stylesheet" href="mobile-fix.css">
 <link rel="manifest" href="manifest.json">
 <script>if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol==="https:"))navigator.serviceWorker.register("./sw.js");</script>
-<link rel="stylesheet" href="mobile-fix.css">
 </head>
 <body>
 <div class="wrap">
@@ -278,11 +278,17 @@ function updateExcludedUI(){
  });
  wrap.appendChild(table);host.appendChild(wrap);
 }
-function buildKanjiOptions(){
- var kanjiSet={};data.forEach(function(d){kanjiOf(d.w).forEach(function(k){kanjiSet[k]=true;});});
- var sel=$('wl-kanji'),list=Object.keys(kanjiSet).sort();
- sel.innerHTML='<option value="ANY">Any kanji ('+data.length+')</option>'+
-   list.map(function(k){return '<option value="'+k+'">'+k+'</option>';}).join('');
+function buildKanjiOptions(){ updateKanjiOptions(null, $('wl-kanji') ? $('wl-kanji').value : 'ANY'); }
+function updateKanjiOptions(available, selected){
+ var src = available || data.filter(function(d){return !excluded.has(wkey(d));});
+ var kanjiSet={};
+ src.forEach(function(d){kanjiOf(d.w).forEach(function(k){kanjiSet[k]=(kanjiSet[k]||0)+1;});});
+ var sel=$('wl-kanji'); if(!sel) return; var list=Object.keys(kanjiSet).sort();
+ sel.innerHTML='<option value="ANY">Any kanji ('+src.length+')</option>'+
+   list.map(function(k){return '<option value="'+k+'">'+k+' ('+kanjiSet[k]+')</option>';}).join('');
+ // reset selection if no longer available
+ if(selected && selected!=='ANY' && !kanjiSet[selected]) sel.value='ANY';
+ else sel.value=selected||'ANY';
 }
 function download(name,content,type){var blob=new Blob([content],{type:type||'text/plain;charset=utf-8'});
  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}
@@ -332,9 +338,13 @@ function updateWordList(){
  var q=($('wl-search').value||'').toLowerCase(), th=$('wl-theme').value;
  var sortBy=$('wl-sort').value, asc=state.asc!==false;
  var kanjiFilter=$('wl-kanji').value;
- var rows=data.filter(function(d){return !excluded.has(wkey(d))&&(th==='ALL'||d.c===th)&&
-   (!q||[d.w,d.r,d.m,d.c].some(function(v){return String(v).toLowerCase().indexOf(q)>=0;}))&&
-   (kanjiFilter==='ANY'||d.w.indexOf(kanjiFilter)>=0);});
+ var base=data.filter(function(d){return !excluded.has(wkey(d))&&(th==='ALL'||d.c===th)&&
+   (!q||[d.w,d.r,d.m,d.c].some(function(v){return String(v).toLowerCase().indexOf(q)>=0;}));});
+ // kanji dropdown lists only kanji present in currently available words
+ kanjiFilter=$('wl-kanji').value;
+ updateKanjiOptions(base, kanjiFilter);
+ kanjiFilter=$('wl-kanji').value;
+ var rows=base.filter(function(d){return kanjiFilter==='ANY'||d.w.indexOf(kanjiFilter)>=0;});
  if(sortBy==='kanji'){kanjiSort(rows,asc);}
  else rows.sort(function(a,b){var x=String(a[sortBy]),y=String(b[sortBy]);return (x<y?-1:x>y?1:0)*(asc?1:-1);});
  $('wl-count').textContent=rows.length;
