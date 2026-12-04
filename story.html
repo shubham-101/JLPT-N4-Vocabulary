@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中止になった日 — The Day It Was Cancelled</title>
+<style>
+:root { --ink:#20242b; --accent:#8a5a44; --soft:#65707e; --line:#d8dee6; }
+* { box-sizing:border-box; }
+body { margin:0; padding:40px 16px; background:#f4f1ea; color:var(--ink);
+       font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif; }
+.paper { max-width:860px; margin:auto; background:#fffefa; padding:52px 60px 64px;
+         border-radius:14px; box-shadow:0 8px 32px rgba(40,30,20,.10); }
+h1 { font-size:2.1em; margin:0 0 6px; letter-spacing:.04em; }
+.subtitle { color:var(--soft); font-size:1.05em; margin:0 0 26px; }
+.bar { margin-bottom:32px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+button { font:inherit; font-size:.95em; padding:7px 14px; margin-right:8px;
+         border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; color:var(--ink); }
+button:hover { background:#f0ece4; }
+.jp { font-size:1.55em; line-height:2.15; margin:1.15em 0 .35em; }
+ruby rt { font-size:.46em; color:var(--accent); font-weight:500; letter-spacing:0; }
+.en { color:var(--soft); font-style:italic; font-size:1.02em; line-height:1.75;
+      border-left:3px solid #cbd8e6; padding-left:16px; margin:0 0 1.9em; }
+.hide-furigana rt { display:none; }
+.hide-en .en { display:none; }
+.vocab { text-decoration:underline; text-decoration-color:#d62728;
+         text-decoration-thickness:3px; text-underline-offset:5px; }
+.legend { font-size:.9em; color:var(--soft); margin:12px 0 0; }
+.legend .sample { text-decoration:underline; text-decoration-color:#d62728;
+                  text-decoration-thickness:3px; text-underline-offset:4px; color:var(--ink); }
+.foot { margin-top:36px; padding-top:18px; border-top:1px solid var(--line);
+        font-size:.9em; color:var(--soft); }
+@media (max-width:640px) { .paper { padding:28px 20px; } .jp { font-size:1.3em; } }
+@media print { body { background:#fff; padding:0; } .paper { box-shadow:none; } .bar { display:none; } }
+</style>
+<link rel="manifest" href="manifest.json">
+<script>if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol==="https:"))navigator.serviceWorker.register("./sw.js");</script>
+</head>
+<body>
+<div class="paper">
+<h1><span class="vocab">中止</span>になった日</h1>
+<p class="subtitle">The Day It Was Cancelled &nbsp;·&nbsp; Japanese story with furigana &amp; English translation</p>
+<div class="bar">
+  <button onclick="document.body.classList.toggle('hide-furigana')">Furigana on/off</button>
+  <button onclick="document.body.classList.toggle('hide-en')">English on/off</button>
+</div>
+<p class="legend"><span class="sample">赤い下線</span> = the 17 target vocabulary words from your list.</p>
+<p class="jp"><ruby>朝<rt>あさ</rt></ruby><ruby>六<rt>ろく</rt></ruby><ruby>時<rt>とき</rt></ruby>、<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めると、<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>は<ruby>灰色<rt>はいいろ</rt></ruby>だった。<ruby>雨<rt>あめ</rt></ruby>の<ruby>音<rt>おと</rt></ruby>はまだしない。けれど、<ruby>空<rt>そら</rt></ruby>は<ruby>重<rt>おも</rt></ruby>そうで、どこか<ruby>言<rt>い</rt></ruby>いにくい<span class="vocab"><ruby>気分<rt>きぶん</rt></ruby></span>を<ruby>運<rt>はこ</rt></ruby>んでいた。</p>
+<p class="en">At six in the morning I woke up, and the sky outside the window was grey. There was no sound of rain yet. And yet the sky looked heavy, carrying a mood I could not quite put into words.</p>
+<p class="jp"><ruby>今日<rt>こんにち</rt></ruby>は、<ruby>町<rt>まち</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>公園<rt>こうえん</rt></ruby>で「<span class="vocab"><ruby>夢<rt>ゆめ</rt></ruby></span>の<ruby>市<rt>し</rt></ruby>」という<span class="vocab"><ruby>特別<rt>とくべつ</rt></ruby></span>なイベントを<ruby>開<rt>ひら</rt></ruby>く<ruby>日<rt>ひ</rt></ruby>だった。<ruby>私<rt>わたし</rt></ruby>は<ruby>三<rt>さん</rt></ruby>か<ruby>月前<rt>げつ</rt></ruby>から<ruby>準備<rt>じゅんび</rt></ruby>してきた。<span class="vocab"><ruby>目的<rt>もくてき</rt></ruby></span>は、<ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ごろ</rt></ruby>に<ruby>描<rt>えが</rt></ruby>いた<span class="vocab"><ruby>夢<rt>ゆめ</rt></ruby></span>を、もう<ruby>一度<rt>いちど</rt></ruby><ruby>手<rt>て</rt></ruby>に<ruby>取<rt>と</rt></ruby>ること。<span class="vocab"><ruby>方法<rt>ほうほう</rt></ruby></span>は、<ruby>古<rt>ふる</rt></ruby>い<ruby>写真<rt>しゃしん</rt></ruby>と<ruby>手紙<rt>てがみ</rt></ruby>を<ruby>並<rt>な</rt></ruby>べて、<ruby>来<rt>き</rt></ruby>た<ruby>人<rt>ひと</rt></ruby>にひとつずつ<ruby>話<rt>はな</rt></ruby>すことだった。</p>
+<p class="en">Today was the day of a special event called &quot;Dream Market&quot; in the little park in town. I had been preparing for three months. My purpose was to take hold, once more, of the dream I had drawn as a child. My method was to lay out old photos and letters and tell each visitor about them, one by one.</p>
+<p class="jp">「これは、<ruby>私<rt>わたし</rt></ruby>の<span class="vocab"><ruby>経験<rt>けいけん</rt></ruby></span>を<ruby>分<rt>わ</rt></ruby>ける<ruby>場所<rt>ばしょ</rt></ruby>だ」と、ノートの<ruby>最初<rt>さいしょ</rt></ruby>のページに<ruby>書<rt>か</rt></ruby>いていた。<span class="vocab"><ruby>夢<rt>ゆめ</rt></ruby></span>は、<ruby>持<rt>も</rt></ruby>っているだけでは、いつか<ruby>色<rt>いろ</rt></ruby>が<ruby>薄<rt>うす</rt></ruby>くなる。<ruby>人<rt>ひと</rt></ruby>に<ruby>話<rt>はな</rt></ruby>すたびに、また<ruby>鮮<rt>あざ</rt></ruby>やかになる。そう<ruby>信<rt>しん</rt></ruby>じていた。</p>
+<p class="en">&quot;This is a place to share my experience,&quot; I had written on the first page of my notebook. A dream, if you only keep it, will fade in time. Each time you tell someone about it, it becomes vivid again. That is what I believed.</p>
+<p class="jp"><ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ごろ</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>は<ruby>未来<rt>みらい</rt></ruby>の<ruby>地図<rt>ちず</rt></ruby>を<ruby>描<rt>えが</rt></ruby>いていた。<ruby>小<rt>ちい</rt></ruby>さな<ruby>紙<rt>かみ</rt></ruby>に、<ruby>大<rt>おお</rt></ruby>きい<ruby>文字<rt>もじ</rt></ruby>で「<ruby>世界<rt>せかい</rt></ruby>を<ruby>知<rt>し</rt></ruby>る」と<ruby>書<rt>か</rt></ruby>いた。その<span class="vocab"><ruby>夢<rt>ゆめ</rt></ruby></span>は、いつのまにか<ruby>棚<rt>たな</rt></ruby>の<ruby>奥<rt>おく</rt></ruby>にしまわれていた。でも、<ruby>今年<rt>ことし</rt></ruby>になって、また<ruby>出<rt>で</rt></ruby>てきた。きっかけは、<ruby>古<rt>ふる</rt></ruby>いアルバムを<ruby>開<rt>ひら</rt></ruby>いたことだった。<ruby>写真<rt>しゃしん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の<ruby>私<rt>わたし</rt></ruby>は、<ruby>笑<rt>わら</rt></ruby>っていて、<ruby>何<rt>なに</rt></ruby>も<ruby>怖<rt>こわ</rt></ruby>がっていなかった。</p>
+<p class="en">As a child I drew maps of the future. On a small sheet of paper, in large letters, I wrote &quot;To know the world.&quot; Somewhere along the way that dream was tucked away at the back of a shelf. But this year it came out again. The trigger was opening an old album. In the photographs I was smiling, afraid of nothing.</p>
+<p class="jp"><ruby>午前<rt>ごぜん</rt></ruby><ruby>八<rt>はち</rt></ruby><ruby>時<rt>とき</rt></ruby>、<span class="vocab"><ruby>情報<rt>じょうほう</rt></ruby></span>が<ruby>届<rt>とど</rt></ruby>いた。<ruby>主催者<rt>しゅさいしゃ</rt></ruby>からの<ruby>短<rt>みじか</rt></ruby>いメッセージだった。「<ruby>雨天<rt>うてん</rt></ruby>のため、<ruby>本日<rt>ほんじつ</rt></ruby>のイベントは<span class="vocab"><ruby>中止<rt>ちゅうし</rt></ruby></span>いたします」。</p>
+<p class="en">At eight in the morning the information arrived — a short message from the organizer: &quot;Due to rain, today&#x27;s event is cancelled.&quot;</p>
+<p class="jp"><ruby>私<rt>わたし</rt></ruby>は、その<ruby>文字<rt>もじ</rt></ruby>を<ruby>三回<rt>さんかい</rt></ruby><ruby>読<rt>よ</rt></ruby>んだ。<span class="vocab"><ruby>理由<rt>りゆう</rt></ruby></span>は、すぐに<ruby>分<rt>わ</rt></ruby>かった。<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>れば、<ruby>公園<rt>こうえん</rt></ruby>ではできない。<span class="vocab"><ruby>原因<rt>げんいん</rt></ruby></span>は、<ruby>天気予報<rt>てんきよほう</rt></ruby>を<ruby>信<rt>しん</rt></ruby>じなかった<ruby>私<rt>わたし</rt></ruby>にある。「<ruby>今日<rt>こんにち</rt></ruby>は<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>」と、<ruby>自分<rt>じぶん</rt></ruby>に<ruby>言<rt>い</rt></ruby>い<ruby>聞<rt>き</rt></ruby>かせていたからだ。</p>
+<p class="en">I read those words three times. The reason was clear at once: if it rained, we could not use the park. The cause lay with me, for not trusting the forecast. I had kept telling myself, &quot;Today will be fine.&quot;</p>
+<p class="jp"><span class="vocab"><ruby>場合<rt>ばあい</rt></ruby></span>によっては、<ruby>近<rt>ちか</rt></ruby>くの<ruby>公民館<rt>こうみんかん</rt></ruby>に<ruby>移<rt>うつ</rt></ruby>ることもできた。<span class="vocab"><ruby>方法<rt>ほうほう</rt></ruby></span>は、いくらでもあった。けれど、<ruby>私<rt>わたし</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>にも<ruby>相談<rt>そうだん</rt></ruby>しなかった。<span class="vocab"><ruby>意見<rt>いけん</rt></ruby></span>を<ruby>言<rt>い</rt></ruby>うのが<ruby>苦手<rt>にがて</rt></ruby>で、<ruby>断<rt>ことわ</rt></ruby>られるのが、もっと<ruby>怖<rt>こわ</rt></ruby>かった。<span class="vocab"><ruby>結果<rt>けっか</rt></ruby></span>、<ruby>積み上<rt>つみあ</rt></ruby>げてきた<ruby>準備<rt>じゅんび</rt></ruby>は、<ruby>部屋<rt>へや</rt></ruby>の<ruby>片隅<rt>かたすみ</rt></ruby>で<ruby>静<rt>しず</rt></ruby>かに<ruby>待<rt>ま</rt></ruby>っている。</p>
+<p class="en">Depending on the case, we could have moved to the community centre nearby. There were any number of methods. But I spoke to no one. I was bad at giving my opinion, and even more afraid of being refused. As a result, all my careful preparations sat waiting quietly in a corner of my room.</p>
+<p class="jp"><ruby>正午<rt>しょうご</rt></ruby>、<ruby>友人<rt>ゆうじん</rt></ruby>のA<ruby>子<rt>こ</rt></ruby>さんが<ruby>来<rt>き</rt></ruby>た。<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>の<span class="vocab"><ruby>性格<rt>せいかく</rt></ruby></span>をよく<ruby>知<rt>し</rt></ruby>っている。<ruby>玄関<rt>げんかん</rt></ruby>で、いきなり<ruby>言<rt>い</rt></ruby>った。「また、<ruby>一人<rt>ひとり</rt></ruby>で<ruby>抱<rt>かか</rt></ruby>えてるわよ」。その<ruby>声<rt>こえ</rt></ruby>は、<ruby>責<rt>せ</rt></ruby>めていなかった。むしろ、<ruby>私<rt>わたし</rt></ruby>の<span class="vocab"><ruby>気分<rt>きぶん</rt></ruby></span>を<ruby>少<rt>すこ</rt></ruby>しだけ<ruby>軽<rt>かる</rt></ruby>くした。</p>
+<p class="en">At noon my friend Ako came over. She knew my personality well. At the front door she said, without warning, &quot;You&#x27;re carrying it all by yourself again.&quot; There was no blame in her voice. If anything, it made my mood a little lighter.</p>
+<p class="jp">お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みながら、<ruby>私<rt>わたし</rt></ruby>は<ruby>話<rt>はな</rt></ruby>した。「<span class="vocab"><ruby>気持<rt>きも</rt></ruby>ち</span>が、まだ<ruby>整理<rt>せいり</rt></ruby>できない。がっかりした<ruby>自分<rt>じぶん</rt></ruby>と、<ruby>反省<rt>はんせい</rt></ruby>している<ruby>自分<rt>じぶん</rt></ruby>が、<ruby>両方<rt>りょうほう</rt></ruby>いる」。</p>
+<p class="en">As we drank tea I told her, &quot;I can&#x27;t sort out my feelings yet. There&#x27;s the disappointed me and the regretful me, both at once.&quot;</p>
+<p class="jp">「<ruby>当然<rt>とうぜん</rt></ruby>よ」とA<ruby>子<rt>こ</rt></ruby>さんは<ruby>言<rt>い</rt></ruby>った。「でもね、<span class="vocab"><ruby>経験<rt>けいけん</rt></ruby></span>は、<span class="vocab"><ruby>結果<rt>けっか</rt></ruby></span>だけじゃない。<ruby>考<rt>かんが</rt></ruby>えたこと、<ruby>迷<rt>まよ</rt></ruby>ったこと、<ruby>直<rt>なお</rt></ruby>そうとしたこと、<ruby>全部<rt>ぜんぶ</rt></ruby>ひっくるめて<span class="vocab"><ruby>経験<rt>けいけん</rt></ruby></span>でしょ」。</p>
+<p class="en">&quot;Of course,&quot; said Ako. &quot;But experience isn&#x27;t just the result. The things you thought about, the times you hesitated, the times you tried to put it right — all of it together is experience.&quot;</p>
+<p class="jp"><ruby>彼女<rt>かのじょ</rt></ruby>の<span class="vocab"><ruby>意見<rt>いけん</rt></ruby></span>は、いつも<ruby>静<rt>しず</rt></ruby>かで、でもはっきりしていた。「<span class="vocab"><ruby>相手<rt>あいて</rt></ruby></span>って、こういうときにいるものよ。<span class="vocab"><ruby>関係<rt>かんけい</rt></ruby></span>って、<span class="vocab"><ruby>情報<rt>じょうほう</rt></ruby></span>を<ruby>分<rt>わ</rt></ruby>け<ruby>合<rt>あ</rt></ruby>って、<ruby>間違<rt>まちが</rt></ruby>えたら<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>直<rt>なお</rt></ruby>すこと。あなたは、それを<ruby>忘<rt>わす</rt></ruby>れてただけ」。</p>
+<p class="en">Her opinion was always quiet, but clear. &quot;A partner is someone who is there at times like this. A relationship means sharing information, and when you get it wrong, fixing it together. You simply forgot that.&quot;</p>
+<p class="jp">その<ruby>言葉<rt>ことば</rt></ruby>で、<ruby>私<rt>わたし</rt></ruby>は<ruby>初<rt>はじ</rt></ruby>めて、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の<span class="vocab"><ruby>理由<rt>りゆう</rt></ruby></span>に<ruby>気<rt>き</rt></ruby>づいた。<span class="vocab"><ruby>中止<rt>ちゅうし</rt></ruby></span>になったのは、<ruby>天気<rt>てんき</rt></ruby>のせいだけじゃない。<ruby>私<rt>わたし</rt></ruby>は、<ruby>人<rt>ひと</rt></ruby>に<ruby>頼<rt>たよ</rt></ruby>る<span class="vocab"><ruby>方法<rt>ほうほう</rt></ruby></span>を<ruby>知<rt>し</rt></ruby>らなかった。<span class="vocab"><ruby>夢<rt>ゆめ</rt></ruby></span>を<ruby>一人<rt>ひとり</rt></ruby>で<ruby>守<rt>まも</rt></ruby>ろうとして、<span class="vocab"><ruby>相手<rt>あいて</rt></ruby></span>を<ruby>遠<rt>とお</rt></ruby>ざけていた。<span class="vocab"><ruby>性格<rt>せいかく</rt></ruby></span>が、<ruby>静<rt>しず</rt></ruby>かすぎたのだ。</p>
+<p class="en">With those words I finally saw the reason inside myself. It was not only the weather that caused the cancellation. I did not know how to rely on anyone. Trying to guard the dream alone, I had pushed the other person away. My personality had been too quiet.</p>
+<p class="jp"><ruby>午後<rt>ごご</rt></ruby><ruby>三時<rt>さんじ</rt></ruby>、<ruby>雨<rt>あめ</rt></ruby>がやんだ。<ruby>濡<rt>ぬ</rt></ruby>れた<ruby>公園<rt>こうえん</rt></ruby>のベンチから、<ruby>水<rt>みず</rt></ruby>が<ruby>滴<rt>しず</rt></ruby>っている。<ruby>私<rt>わたし</rt></ruby>はノートを<ruby>開<rt>ひら</rt></ruby>いた。<ruby>新<rt>あたら</rt></ruby>しいページの<ruby>見出<rt>みだ</rt></ruby>しは、「<ruby>次回<rt>じかい</rt></ruby>の<span class="vocab"><ruby>方法<rt>ほうほう</rt></ruby></span>」。</p>
+<p class="en">At three in the afternoon the rain stopped. Water dripped from the wet bench in the park. I opened my notebook. The heading on the new page was &quot;Next time&#x27;s method.&quot;</p>
+<p class="jp">そして、<ruby>書き加<rt>かきくわ</rt></ruby>えた。</p>
+<p class="en">And I added:</p>
+<p class="jp">・<span class="vocab"><ruby>相手<rt>あいて</rt></ruby></span>に<ruby>早<rt>はや</rt></ruby>く<ruby>相談<rt>そうだん</rt></ruby>する<br>・<span class="vocab"><ruby>場合<rt>ばあい</rt></ruby></span>をいくつか<ruby>考<rt>かんが</rt></ruby>えておく<br>・<span class="vocab"><ruby>意見<rt>いけん</rt></ruby></span>は、まず<ruby>言<rt>い</rt></ruby>ってみる<br>・<span class="vocab"><ruby>情報<rt>じょうほう</rt></ruby></span>は、<ruby>一人<rt>ひとり</rt></ruby>で<ruby>抱<rt>かか</rt></ruby>えない</p>
+<p class="en">• Ask the other person early<br>• Think through several possible cases<br>• Say your opinion first — just try it<br>• Don&#x27;t carry information alone</p>
+<p class="jp"><ruby>最後<rt>さいご</rt></ruby>に、こう<ruby>書<rt>か</rt></ruby>いた。「<span class="vocab"><ruby>夢<rt>ゆめ</rt></ruby></span>は、<ruby>一人<rt>ひとり</rt></ruby>で<ruby>見<rt>み</rt></ruby>るより、<ruby>誰<rt>だれ</rt></ruby>かと<ruby>語<rt>かた</rt></ruby>るほうが、ずっと<span class="vocab"><ruby>特別<rt>とくべつ</rt></ruby></span>だ」。</p>
+<p class="en">Finally I wrote this: &quot;A dream is far more special when you share it with someone than when you dream it alone.&quot;</p>
+<p class="jp">その<ruby>夜<rt>よる</rt></ruby>、A<ruby>子<rt>こ</rt></ruby>さんからメッセージが<ruby>届<rt>とど</rt></ruby>いた。「<ruby>来月<rt>らいげつ</rt></ruby>は、うちの<ruby>庭<rt>にわ</rt></ruby>でやらない？ <ruby>場所<rt>ばしょ</rt></ruby>はあるよ。<ruby>手伝<rt>てつだ</rt></ruby>うから」。</p>
+<p class="en">That night a message arrived from Ako: &quot;How about doing it in my garden next month? There&#x27;s space there. I&#x27;ll help.&quot;</p>
+<p class="jp"><ruby>私<rt>わたし</rt></ruby>は<ruby>返事<rt>へんじ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いた。「お<ruby>願<rt>ねが</rt></ruby>いする。<ruby>今度<rt>こんど</rt></ruby>は、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>える」。</p>
+<p class="en">I wrote back: &quot;Please. This time, let&#x27;s think together.&quot;</p>
+<p class="jp"><span class="vocab"><ruby>結果<rt>けっか</rt></ruby></span>は、<ruby>今日<rt>きょう</rt></ruby>、<span class="vocab"><ruby>中止<rt>ちゅうし</rt></ruby></span>だった。でも、<ruby>始<rt>はじ</rt></ruby>まりは、ここからだ。<span class="vocab"><ruby>経験<rt>けいけん</rt></ruby></span>は、もう、<ruby>私<rt>わたし</rt></ruby>のものになった。そして、その<span class="vocab"><ruby>経験<rt>けいけん</rt></ruby></span>には、<span class="vocab"><ruby>相手<rt>あいて</rt></ruby></span>がいる。</p>
+<p class="en">The result today was cancellation. But the beginning starts here. The experience is already mine. And in that experience, there is someone beside me.</p>
+<p class="foot">Audio: story.mp3 — narrated with the Japanese voice ja-JP-NanamiNeural.</p>
+</div>
+</body>
+</html>

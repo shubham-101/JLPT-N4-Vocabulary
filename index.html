@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese Vocabulary — Study Hub</title>
+<style>
+:root{--ink:#20242b;--accent:#8a5a44;--soft:#65707e;--line:#d8dee6;--bg:#f4f1ea;--card:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:60px 5vw 90px}
+h1{font-size:2.7em;margin:0 0 8px;letter-spacing:.02em}
+.sub{color:var(--soft);font-size:1.1em;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;
+ padding:26px 28px;text-decoration:none;color:var(--ink);transition:.15s;box-shadow:0 6px 22px rgba(40,30,20,.06)}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(40,30,20,.12)}
+.card .icon{font-size:2em;margin-bottom:8px}
+.card h2{font-size:1.4em;margin:0 0 6px;color:var(--accent)}
+.card p{color:var(--soft);margin:0;line-height:1.6}
+.small{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:.95em}
+.small a{color:var(--accent)}
+</style>
+<link rel="manifest" href="manifest.json">
+<script>if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol==="https:"))navigator.serviceWorker.register("./sw.js");</script>
+</head>
+<body>
+<div class="wrap">
+<h1>Japanese Vocabulary Study Hub</h1>
+<p class="sub">891 words · 13 stories · audio, quizzes and printables</p>
+<div class="grid">
+ <a class="card" href="quiz.html"><div class="icon">🎯</div><h2>Quiz</h2>
+  <p>Endless quiz with spaced repetition, audio modes, favourites, progress tracking and a word list.</p></a>
+ <a class="card" href="stories.html"><div class="icon">📖</div><h2>Stories</h2>
+  <p>13 Japanese stories with furigana, English translation, red-underlined vocabulary and narration.</p></a>
+ <a class="card" href="cloze.html"><div class="icon">✏️</div><h2>Cloze</h2>
+  <p>Fill in the blank using sentences taken directly from the stories.</p></a>
+ <a class="card" href="worksheet.html"><div class="icon">🖨️</div><h2>Worksheet</h2>
+  <p>Filter the word list and print a clean study sheet with examples.</p></a>
+ <a class="card" href="kanji.html"><div class="icon">漢</div><h2>Kanji Explorer</h2>
+  <p>Every kanji in the list with all words that contain it.</p></a>
+ <a class="card" href="grammar.html"><div class="icon">📐</div><h2>Grammar Notes</h2>
+  <p>Word types, verb conjugation, keigo, particles, counters, conjunctions.</p></a>
+</div>
+<div class="small">
+ Other story versions: <a href="StoriesClaudeV1.html">Stories V1</a> ·
+ <a href="StoriesClaudePolite.html">Stories Polite</a><br>
+ Documents: <a href="vocab.md">vocab.md</a> · <a href="stories.md">stories.md</a>
+</div>
+</div>
+</body>
+</html>

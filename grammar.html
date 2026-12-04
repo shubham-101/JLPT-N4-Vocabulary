@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese Grammar Notes</title><style>
+:root{--ink:#20242b;--accent:#8a5a44;--soft:#65707e;--line:#d8dee6;--bg:#f4f1ea;--card:#fffefa;--goodbg:#e8f7ee}
+body.dark{--ink:#e8e4dc;--accent:#d8a07b;--soft:#a8b0bb;--line:#3d444d;--bg:#1b1e23;--card:#242830;--goodbg:#1e3a2d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:34px 5vw 70px}
+h1{font-size:2.1em;margin:0 0 4px}h2{font-size:1.5em;margin:1.4em 0 .5em;color:var(--accent)}h3{font-size:1.12em;margin:1em 0 .3em}
+.sub{color:var(--soft);margin:0 0 18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+button{font:inherit;font-size:.95rem;padding:7px 12px;border:1px solid var(--line);background:var(--card);border-radius:7px;cursor:pointer;color:var(--ink)}
+.pagelink{font:inherit;padding:8px 14px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 24px 18px;margin-top:14px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92em}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}th{background:#f3efe7}
+body.dark th{background:#333945}
+code,.jp{font-size:1.05em}code{background:var(--goodbg);padding:1px 5px;border-radius:4px}
+.toc a{color:var(--accent);display:inline-block;margin:3px 10px 3px 0;text-decoration:none}
+.note{color:var(--soft);font-size:.92em;border-left:3px solid var(--accent);padding-left:12px}
+</style><link rel="manifest" href="manifest.json">
+<script>if("serviceWorker" in navigator&&(location.protocol==="http:"||location.protocol==="https:"))navigator.serviceWorker.register("./sw.js");</script>
+</head><body><div class="wrap">
+<h1>Japanese Grammar Notes</h1>
+<p class="sub">How the word types in this vocabulary work — quick reference for the quiz + stories.</p>
+<div class="bar"><button id="dark">🌙 Dark</button><a class="pagelink" href="quiz.html">Quiz</a><a class="pagelink" href="kanji.html">Kanji</a><a class="pagelink" href="index.html">Home</a></div>
+<div class="toc">
+<a href="#types">Word types</a><a href="#verbs">Verbs</a><a href="#adj-i">い-adjectives</a><a href="#adj-na">な-adjectives</a>
+<a href="#keigo">Keigo</a><a href="#particles">Particles</a><a href="#counters">Counters</a><a href="#conj">Conjunctions</a>
+</div>
+
+<div class="card" id="types"><h2>Word types in this list</h2>
+<table><tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><code>n</code></td><td>noun</td><td class="jp">本</td></tr>
+<tr><td><code>v1</code></td><td>ichidan verb ("ru-verb")</td><td class="jp">食べる</td></tr>
+<tr><td><code>v5</code></td><td>godan verb ("u-verb")</td><td class="jp">飲む</td></tr>
+<tr><td><code>vs</code></td><td>suru-verb (noun + する)</td><td class="jp">勉強する</td></tr>
+<tr><td><code>irr</code></td><td>irregular verb</td><td class="jp">来る, する</td></tr>
+<tr><td><code>adj-i</code></td><td>い-adjective</td><td class="jp">楽しい</td></tr>
+<tr><td><code>adj-na</code></td><td>な-adjective</td><td class="jp">静か</td></tr>
+<tr><td><code>adv</code></td><td>adverb</td><td class="jp">よく</td></tr>
+<tr><td><code>adn</code></td><td>adnominal (modifies a noun)</td><td class="jp">この</td></tr>
+<tr><td><code>prt</code></td><td>particle</td><td class="jp">から</td></tr>
+<tr><td><code>conj</code></td><td>conjunction</td><td class="jp">でも</td></tr>
+<tr><td><code>pron</code></td><td>pronoun</td><td class="jp">これ</td></tr>
+<tr><td><code>exp</code></td><td>set expression / phrase</td><td class="jp">ありがとうございます</td></tr>
+<tr><td><code>ctr</code></td><td>counter</td><td class="jp">～人</td></tr>
+<tr><td><code>int</code></td><td>interjection</td><td class="jp">はい</td></tr>
+</table></div>
+
+<div class="card" id="verbs"><h2>Verbs</h2>
+<h3>Dictionary form</h3><p>Listed as the plain form: <code class="jp">食べる</code>, <code class="jp">飲む</code>, <code class="jp">する</code>, <code class="jp">来る</code>.</p>
+<h3>Polite form (ます)</h3><p>Drop the verb ending and add <code class="jp">-ます</code>: 食べます, 飲みます, します, きます. Negative: <code class="jp">-ません</code>; past: <code class="jp">-ました</code>; past-negative: <code class="jp">-ませんでした</code>.</p>
+<h3>Ichidan vs godan</h3><ul>
+<li><b>v1 (ichidan/"ru"):</b> drop <code class="jp">る</code> then add endings — 食べ- + ます/た/ない/て.</li>
+<li><b>v5 (godan/"u"):</b> the last kana shifts before adding endings — 飲む→飲みます, かく→かきます, とる→とります.</li>
+<li><b>vs (suru):</b> noun + する; <b>irr:</b> 来る→きます, する→します.</li></ul>
+<h3>Transitive vs intransitive pairs</h3><p>Many verbs come in pairs. Change/start/end/break/finish families are worth memorising together:</p>
+<table><tr><th>transitive (た)</th><th>intransitive (た)</th></tr>
+<tr><td class="jp">変える</td><td class="jp">変わる</td></tr>
+<tr><td class="jp">始める</td><td class="jp">始まる</td></tr>
+<tr><td class="jp">終わる ↔ (おわらせる)</td><td class="jp">終わる</td></tr>
+<tr><td class="jp">壊す</td><td class="jp">壊れる</td></tr>
+<tr><td class="jp">続ける</td><td class="jp">続く</td></tr>
+<tr><td class="jp">決める</td><td class="jp">決まる</td></tr>
+<tr><td class="jp">落とす</td><td class="jp">落ちる</td></tr>
+<tr><td class="jp">集める</td><td class="jp">集まる</td></tr>
+<tr><td class="jp">止める</td><td class="jp">止まる</td></tr></table>
+<p class="note">"tr." = transitive (takes an object); "intr." = intransitive (happens on its own).</p></div>
+
+<div class="card" id="adj-i"><h2>い-adjectives (adj-i)</h2>
+<p>End in <code class="jp">い</code>. Conjugate directly: 楽しい → 楽しくない (neg) · 楽しかった (past) · 楽しくなかった · 楽しくて (and/so) · 楽しいです.</p>
+<p class="note">Careful: 優しい, うるさい, etc. the reading isn't always obvious, but grammar is the same. いい→よい→よくない.</p></div>
+
+<div class="card" id="adj-na"><h2>な-adjectives (adj-na)</h2>
+<p>Need <code class="jp">な</code> before a noun, and <code class="jp">です/だ</code> at sentence end. 静かな場所 · 静かです. Negative: 静かではない; past: 静かだった; and/so: 静かで.</p></div>
+
+<div class="card" id="keigo"><h2>Keigo (honorific / humble)</h2>
+<p><b>Honorific</b> (尊敬語): raise the listener / person spoken of. <b>Humble</b> (謙譲語): lower yourself.</p>
+<table><tr><th>Plain</th><th>Honorific</th><th>Humble</th></tr>
+<tr><td class="jp">いる/くる</td><td class="jp">いらっしゃる</td><td class="jp">参る</td></tr>
+<tr><td class="jp">言う</td><td class="jp">おっしゃる</td><td class="jp">申す</td></tr>
+<tr><td class="jp">食べる/飲む</td><td class="jp">召し上がる</td><td class="jp">いただく</td></tr>
+<tr><td class="jp">くれる</td><td class="jp">くださる</td><td class="jp">差し上げる</td></tr>
+<tr><td class="jp">する</td><td class="jp">なさる</td><td class="jp">—</td></tr>
+<tr><td class="jp">見る</td><td class="jp">ご覧になる</td><td class="jp">拝見する</td></tr>
+<tr><td class="jp">行く/来る</td><td class="jp">いらっしゃる</td><td class="jp">参る / 伺う</td></tr>
+<tr><td class="jp">（丁寧）ある/いる</td><td class="jp">ございます</td><td class="jp">ございます</td></tr></table>
+<p>Polite markers: お～になる (honorific) · お～する / ご～する (humble). いらっしゃいませ (welcome); お願いします.</p></div>
+
+<div class="card" id="particles"><h2>Particles (as words)</h2>
+<table><tr><th>Particle</th><th>Role</th></tr>
+<tr><td class="jp">から</td><td>from / because</td></tr>
+<tr><td class="jp">まで</td><td>until / as far as</td></tr>
+<tr><td class="jp">より</td><td>than / from</td></tr>
+<tr><td class="jp">ぐらい／くらい</td><td>about / approximately</td></tr>
+<tr><td class="jp">ごろ</td><td>around (a time)</td></tr>
+<tr><td class="jp">や</td><td>and (non-exhaustive list)</td></tr></table></div>
+
+<div class="card" id="counters"><h2>Counters (ctr)</h2>
+<p>Japanese counts with classifier suffixes. ～ (tilde) marks the slot for a number.</p>
+<table><tr><th>Counter</th><th>Counts</th><th>Numbers note</th></tr>
+<tr><td class="jp">～人</td><td>people</td><td class="jp">一人 ひとり · 二人 ふたり · 三人+ ～にん</td></tr>
+<tr><td class="jp">～枚</td><td>flat things</td><td>paper, tickets</td></tr>
+<tr><td class="jp">～本</td><td>long thin things</td><td>pencils, bottles</td></tr>
+<tr><td class="jp">～冊</td><td>books</td><td>〜さつ</td></tr>
+<tr><td class="jp">～台</td><td>machines / vehicles</td><td>〜だい</td></tr>
+<tr><td class="jp">～個</td><td>small items</td><td>〜こ</td></tr>
+<tr><td class="jp">～匹</td><td>small animals</td><td>〜ひき</td></tr>
+<tr><td class="jp">～杯</td><td>cups / glasses</td><td>〜はい</td></tr>
+<tr><td class="jp">～歳</td><td>years old</td><td>〜さい</td></tr>
+<tr><td class="jp">～回</td><td>times</td><td>〜かい</td></tr>
+<tr><td class="jp">～階</td><td>floor</td><td>〜かい</td></tr>
+<tr><td class="jp">～番</td><td>number ~</td><td>〜ばん</td></tr>
+<tr><td class="jp">～円</td><td>yen</td><td>〜えん</td></tr>
+<tr><td class="jp">一つ・二つ・三つ</td><td>thing + count</td><td>ひとつ · ふたつ · みっつ</td></tr></table>
+<p>百 ひゃく · 千 せん · 万 まん.</p></div>
+
+<div class="card" id="conj"><h2>Conjunctions & particles-as-words</h2>
+<table><tr><th>Word</th><th>English</th></tr>
+<tr><td class="jp">でも</td><td>but; however</td></tr><tr><td class="jp">しかし</td><td>however</td></tr>
+<tr><td class="jp">そして</td><td>and then</td></tr><tr><td class="jp">それから</td><td>after that; and then</td></tr>
+<tr><td class="jp">だから</td><td>so; therefore</td></tr><tr><td class="jp">それでは</td><td>well then</td></tr>
+<tr><td class="jp">すると</td><td>then</td></tr><tr><td class="jp">ただし</td><td>however; provided that</td></tr>
+<tr><td class="jp">ところで</td><td>by the way</td></tr><tr><td class="jp">それに</td><td>besides</td></tr>
+<tr><td class="jp">それで</td><td>and so</td></tr><tr><td class="jp">もし</td><td>if</td></tr></table>
+<p class="note">Adverbs & frequency (とても, あまり+negative, 全然+negative, もう, まだ, よく, 時々, いつも, もっと…) modify verbs/adjectives and need no な/の.</p></div>
+</div>
+<script>
+document.getElementById('dark').addEventListener('click',function(){
+ document.body.classList.toggle('dark');this.textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark';});
+</script>
+</body></html>

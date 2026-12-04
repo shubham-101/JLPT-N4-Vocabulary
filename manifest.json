@@ -1,0 +1,13 @@
+{
+  "name": "Japanese Vocabulary Study Hub",
+  "short_name": "JP Vocab",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#8a5a44",
+  "description": "891 Japanese vocabulary words: 13 stories, endless quiz with spaced repetition, cloze, kanji explorer, grammar notes, printable worksheets.",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
