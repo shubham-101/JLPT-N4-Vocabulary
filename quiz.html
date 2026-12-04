@@ -237,10 +237,11 @@ function eligible(){
 }
 function pick(){
  var pool=eligible(); if(!pool.length)pool=data.filter(function(d){return !excluded.has(wkey(d));});
- if(!pool.length)pool=data;
+ // NEVER fall back to all data — excluded words must not reappear.
  if(retry.length){var ix=-1;for(var i=0;i<retry.length;i++){if(retry[i].at<=state.q){ix=i;break;}}
-   if(ix>=0){var k=retry.splice(ix,1)[0].key;var ent=pool.filter(function(d){return wkey(d)===k;})[0];if(ent){state.last=k;return ent;}}}
+   if(ix>=0){var k=retry.splice(ix,1)[0].key;if(!excluded.has(k)){var ent=pool.filter(function(d){return wkey(d)===k;})[0];if(ent){state.last=k;return ent;}}}}
  var chosen=null,guard=0;
+ if(!pool.length)return null;
  if($('srs').checked){var due=pool.filter(function(d){var s=srs[wkey(d)];return s&&s.due&&s.due<=Date.now();});
    if(due.length&&Math.random()<0.65)chosen=due[rnd(due.length)];}
  if(!chosen){do{chosen=pool[rnd(pool.length)];}while(pool.length>1&&wkey(chosen)===state.last&&guard++<50);}
@@ -394,12 +395,22 @@ function render(){
  var mode=$('mode').value,realMode=mode,isCloze=false,entry;
  if(mode==='mix'){var types=['wm','mw','rw','wr','aw','am','cloze'];realMode=types[rnd(types.length)];}
  if(realMode==='cloze'){
-  var cp=clozeData.length?clozeData:[{w:'私',r:'わたし',m:'I; me',c:'People & Family',p:'＿＿＿は学生です。',f:'私は学生です。',a:''}];
-  entry=cp[rnd(cp.length)];isCloze=true;
+  // only use cloze items whose target word is NOT excluded
+  var cp=clozeData.filter(function(c){return !excluded.has(wkey(c));});
+  if(cp.length){entry=cp[rnd(cp.length)];isCloze=true;}
+  else entry=pick();  // no cloze left after exclusions → normal question
  }else entry=pick();
+ if(!entry){
+  // nothing available (everything excluded / no matching words)
+  state.q++;
+  $('qnum').textContent='Question '+state.q;
+  $('question').innerHTML='';$('options').innerHTML='';
+  $('feedback').className='feedback';
+  $('feedback').textContent='No words available — restore some exclusions or change filters.';
+  return; }
  var promptKey=realMode==='mw'?'m':(realMode==='rw'||realMode==='aw'||realMode==='am')?'r':'w';
  var answerKey=realMode==='wm'?'m':(realMode==='rw'||realMode==='aw')?'w':(realMode==='wr'||realMode==='am')?'r':'w';
- var correct=field(entry,answerKey),opts=[correct],pool=eligible();if(!pool.length)pool=data;
+ var correct=field(entry,answerKey),opts=[correct],pool=eligible();if(!pool.length)pool=data.filter(function(d){return !excluded.has(wkey(d));});
  var guard=0;while(opts.length<4&&guard++<800){var v=field(pool[rnd(pool.length)],answerKey);
   if(v!==correct&&opts.indexOf(v)<0)opts.push(v);}
  shuffle(opts);state.correctIdx=opts.indexOf(correct);state.correctText=correct;state.current=entry;
