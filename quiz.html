@@ -142,6 +142,20 @@ th{position:sticky;top:0;background:var(--head);color:var(--ink);z-index:1}
 <details id="favPanel"><summary>Favourites (<span id="fav-count">0</span>) — starred words for extra review</summary><div id="fav-list"></div></details>
 <details id="themeStatsPanel"><summary>Accuracy by theme</summary><div id="theme-stats"></div></details>
 <details id="chartPanel"><summary>Progress chart (last answers)</summary><canvas id="chart"></canvas></details>
+<details id="shortcutsPanel"><summary>⌨ Shortcuts (press <kbd>?</kbd>)</summary>
+ <table class="shortcuts"><tbody>
+  <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td>Answer option 1–4</td></tr>
+  <tr><td><kbd>Space</kbd> / <kbd>N</kbd></td><td>Next question</td></tr>
+  <tr><td><kbd>X</kbd></td><td>Toggle “do not ask this word again”</td></tr>
+  <tr><td><kbd>S</kbd></td><td>Toggle star / favourite</td></tr>
+  <tr><td><kbd>P</kbd></td><td>Play question audio</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Play example sentence</td></tr>
+  <tr><td><kbd>D</kbd></td><td>Toggle dark mode</td></tr>
+  <tr><td><kbd>E</kbd></td><td>Toggle show reading</td></tr>
+  <tr><td><kbd>/</kbd></td><td>Focus word-list search</td></tr>
+  <tr><td><kbd>?</kbd></td><td>Toggle this shortcuts panel</td></tr>
+ </tbody></table>
+</details>
 <div class="stats">
  <div class="stat"><b id="s-score">0</b><span>correct</span></div>
  <div class="stat"><b id="s-answered">0</b><span>answered</span></div>
@@ -437,7 +451,7 @@ function render(){
   if(pp&&path){pp.addEventListener('click',function(){playAudio(path);});playAudio(path);}}
  $('feedback').textContent='';$('feedback').className='feedback';
  $('card-tools').querySelectorAll('.exclude,.star-btn').forEach(function(el){el.remove();});
- var qAudio=audioPaths[wkey(entry)];
+ var qAudio=audioPaths[wkey(entry)];state.qAudio=qAudio;
  var box=$('options');box.innerHTML='';
  opts.forEach(function(o,i){var b=document.createElement('button');b.className='opt';
   b.innerHTML='<span class="key">'+(i+1)+'.</span> '+escapeHtml(o);
@@ -548,8 +562,24 @@ $('import').addEventListener('change',function(ev){var f=ev.target.files[0];if(!
   if(d.settings)settings=d.settings;if(d.stats){state.score=d.stats.score||0;state.answered=d.stats.answered||0;state.best=d.stats.best||0;}
   persistExcluded();updateFavUI();drawChart();applyDark();updateStats();updateThemeStats();render();}catch(e){alert('Invalid progress file');}};
  rd.readAsText(f);});
-document.addEventListener('keydown',function(e){var n=parseInt(e.key,10);
- if(n>=1&&n<=4&&$('options').children[n-1])$('options').children[n-1].click();});
+document.addEventListener('keydown',function(e){
+ var n=parseInt(e.key,10);
+ var tag=((e.target&&e.target.tagName)||'').toLowerCase();
+ var typing=tag==='input'||tag==='select'||tag==='textarea'||(e.target&&e.target.isContentEditable);
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(n>=1&&n<=4&&!typing&&$('options').children[n-1]){$('options').children[n-1].click();return;}
+ if(typing)return;
+ var k=e.key.toLowerCase();
+ if(e.key===' '||k==='n'){e.preventDefault();$('next').click();}
+ else if(k==='x'){var ex=$('exclude');if(ex){ex.checked=!ex.checked;ex.dispatchEvent(new Event('change',{bubbles:true}));}}
+ else if(k==='s'){var sb=$('star-btn');if(sb)sb.click();}
+ else if(k==='p'){if(state.qAudio)playAudio(state.qAudio);}
+ else if(k==='r'){var sp=$('speak-btn');if(sp)sp.click();}
+ else if(k==='d'){$('dark').click();}
+ else if(k==='e'){var sr=$('showreading');sr.checked=!sr.checked;}
+ else if(k==='/'){e.preventDefault();$('wl-search').focus();}
+ else if(e.key==='?'){var p=$('shortcutsPanel');if(p)p.open=!p.open;}
+});
 applyDark();updateExcludedUI();updateFavUI();updateThemeOptions();buildKanjiOptions();updateWordList();updateThemeStats();updateStats();drawChart();render();
 })();
 </script>
