@@ -116,6 +116,7 @@ th{position:sticky;top:0;background:var(--head);color:var(--ink);z-index:1}
  <label><input type="checkbox" id="showreading"> show reading</label>
  <label><input type="checkbox" id="srs" checked> smart review</label>
  <button id="dark">🌙 Dark</button>
+ <button id="shortcuts-btn">⌨ Shortcuts</button>
  <a class="pagelink" href="cloze.html">Cloze</a>
  <a class="pagelink" id="worksheet" href="worksheet.html">Worksheet</a>
  <a class="pagelink" href="stories.html">← Stories</a>
@@ -533,6 +534,7 @@ $('worksheet').addEventListener('click',function(){
   asc:state.asc!==false,favonly:$('favonly').checked});});
 $('chartPanel').addEventListener('toggle',function(){if(this.open)drawChart();});
 $('dark').addEventListener('click',function(){settings.dark=!settings.dark;save('quiz_settings',settings);applyDark();});
+$('shortcuts-btn').addEventListener('click',function(){var p=$('shortcutsPanel');if(p)p.open=!p.open;});
 $('speed').addEventListener('change',function(){speed=parseFloat(this.value)||1;if(currentAudio)currentAudio.playbackRate=speed;});
 $('wl-search').addEventListener('input',updateWordList);
 $('wl-theme').addEventListener('change',updateWordList);
