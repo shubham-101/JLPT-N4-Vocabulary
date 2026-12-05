@@ -1,5 +1,5 @@
 /* Offline service worker: cache-first + runtime caching. */
-const CACHE = "vocab-v1";
+const CACHE = "vocab-v2";
 const CORE = [
   "./", "./index.html", "./quiz.html", "./stories.html", "./cloze.html",
   "./worksheet.html", "./kanji.html", "./grammar.html", "./manifest.json", "./icon.svg"
